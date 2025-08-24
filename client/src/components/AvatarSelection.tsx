@@ -120,17 +120,19 @@ const AvatarSelection: React.FC = () => {
           ))}
         </div>
 
-        <div className="flex justify-center space-x-6">
+        <div className="flex justify-center space-x-6 pb-8">
           <Button
             onClick={handleBack}
-            className="bg-gradient-to-br from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 text-white font-mono px-8 py-3 border-2 border-red-400 transition-all hover:shadow-lg hover:shadow-red-400/50 transform hover:scale-105"
+            className="bg-gradient-to-br from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 text-white px-8 py-3 border-2 border-red-400 transition-all hover:shadow-lg hover:shadow-red-400/50 transform hover:scale-105 font-bold"
+            style={{fontFamily: 'Space Mono, monospace'}}
           >
             ← BACK TO MENU
           </Button>
           
           <Button
             onClick={handleStartGame}
-            className="bg-gradient-to-br from-green-700 to-green-900 hover:from-green-600 hover:to-green-800 text-white font-mono px-8 py-3 border-2 border-green-400 transition-all hover:shadow-xl hover:shadow-green-400/50 transform hover:scale-105 animate-pulse"
+            className="bg-gradient-to-br from-green-700 to-green-900 hover:from-green-600 hover:to-green-800 text-white px-8 py-3 border-2 border-green-400 transition-all hover:shadow-xl hover:shadow-green-400/50 transform hover:scale-105 animate-pulse font-bold"
+            style={{fontFamily: 'Space Mono, monospace'}}
           >
             START GAME →
           </Button>
