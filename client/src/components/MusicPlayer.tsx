@@ -55,7 +55,7 @@ const MusicPlayer: React.FC = () => {
 
   return (
     <Card className="bg-gradient-to-br from-indigo-900/80 via-black/90 to-purple-900/80 border-2 border-cyan-400 p-6 backdrop-blur-sm w-full max-w-md hover:shadow-2xl hover:shadow-cyan-400/30 transition-all duration-300">
-      <h3 className="text-xl font-mono text-cyan-400 mb-4 text-center animate-pulse">
+      <h3 className="text-xl text-cyan-400 mb-4 text-center animate-pulse" style={{fontFamily: 'Orbitron, monospace'}}>
         🎵 MUSIC SYSTEM
       </h3>
       

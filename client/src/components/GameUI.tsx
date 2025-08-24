@@ -31,11 +31,11 @@ const GameUI: React.FC = () => {
             <div className="flex items-center space-x-3">
               <div className="text-2xl animate-pulse" style={{ filter: 'drop-shadow(0 0 10px currentColor)' }}>{avatar.icon}</div>
               <div>
-                <h3 className="text-cyan-300 font-mono text-sm font-bold">
+                <h3 className="text-cyan-300 text-sm font-bold" style={{fontFamily: 'Orbitron, monospace'}}>
                   {avatar.name}
                 </h3>
                 <div className="flex items-center space-x-2">
-                  <span className="text-xs text-purple-400 font-mono">PWR:</span>
+                  <span className="text-xs text-purple-400" style={{fontFamily: 'Space Mono, monospace'}}>PWR:</span>
                   <div className="w-16 h-2 bg-gray-700 rounded border border-purple-500">
                     <div
                       className="h-full bg-gradient-to-r from-purple-400 to-purple-300 rounded transition-all duration-300 shadow-sm shadow-purple-400"
@@ -53,13 +53,13 @@ const GameUI: React.FC = () => {
         {/* Right side - Game stats */}
         <Card className="bg-gradient-to-br from-green-900/80 via-black/90 to-green-800/60 border-2 border-green-400 p-4 backdrop-blur-sm shadow-xl shadow-green-400/20">
           <div className="space-y-1 text-right">
-            <div className="text-green-400 font-mono text-sm font-bold">
+            <div className="text-green-400 text-sm font-bold" style={{fontFamily: 'Space Mono, monospace'}}>
               SCORE: <span className="text-cyan-300 animate-pulse">{score.toString().padStart(6, '0')}</span>
             </div>
-            <div className="text-red-400 font-mono text-sm font-bold">
+            <div className="text-red-400 text-sm font-bold" style={{fontFamily: 'Space Mono, monospace'}}>
               LIVES: <span className="text-red-300" style={{ filter: 'drop-shadow(0 0 5px currentColor)' }}>{'♥'.repeat(lives)}</span>
             </div>
-            <div className="text-yellow-400 font-mono text-sm font-bold">
+            <div className="text-yellow-400 text-sm font-bold" style={{fontFamily: 'Space Mono, monospace'}}>
               TIME: <span className="text-yellow-300">{formatTime(timeElapsed)}</span>
             </div>
           </div>

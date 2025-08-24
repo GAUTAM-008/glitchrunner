@@ -17,7 +17,7 @@ export interface AvatarData {
 export const avatarData: Record<AvatarType, AvatarData> = {
   'bit-blazer': {
     name: 'Bit Blazer',
-    icon: '🔥',
+    icon: '▲',
     description: 'Fast offense specialist',
     superpower: 'Dash Burst - High-speed offensive dash',
     cooldown: 3,
@@ -26,7 +26,7 @@ export const avatarData: Record<AvatarType, AvatarData> = {
   },
   'glitch-witch': {
     name: 'Glitch Witch',
-    icon: '🌀',
+    icon: '◊',
     description: 'Platform manipulation expert',
     superpower: 'Stabilize - Fix flickering platforms temporarily',
     cooldown: 8,
@@ -35,7 +35,7 @@ export const avatarData: Record<AvatarType, AvatarData> = {
   },
   'byte-brawler': {
     name: 'Byte Brawler',
-    icon: '🥊',
+    icon: '■',
     description: 'Ground combat specialist',
     superpower: 'Ground Punch - Fix enemies or create safe blocks',
     cooldown: 5,
@@ -44,7 +44,7 @@ export const avatarData: Record<AvatarType, AvatarData> = {
   },
   'neon-ninja': {
     name: 'Neon Ninja',
-    icon: '🗡️',
+    icon: '◈',
     description: 'Stealth and distraction master',
     superpower: 'Clone - Create decoy to distract enemies',
     cooldown: 10,
@@ -53,7 +53,7 @@ export const avatarData: Record<AvatarType, AvatarData> = {
   },
   'bug-hunter': {
     name: 'Bug Hunter',
-    icon: '🐞',
+    icon: '◎',
     description: 'Glitch debugging specialist',
     superpower: 'Debug Shot - Freeze glitches temporarily',
     cooldown: 6,
@@ -62,7 +62,7 @@ export const avatarData: Record<AvatarType, AvatarData> = {
   },
   'retrobot-3000': {
     name: 'Retrobot 3000',
-    icon: '🤖',
+    icon: '▣',
     description: 'Gravity-defying robot',
     superpower: 'Gravity Immunity - Immune to gravity flips',
     cooldown: 15,
@@ -71,7 +71,7 @@ export const avatarData: Record<AvatarType, AvatarData> = {
   },
   'pixel-phantom': {
     name: 'Pixel Phantom',
-    icon: '👻',
+    icon: '◇',
     description: 'Ethereal phase walker',
     superpower: 'Phase Shift - Pass through enemies and hazards',
     cooldown: 12,

@@ -24,7 +24,7 @@ const AvatarSelection: React.FC = () => {
   };
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-950 via-gray-900 to-purple-950 relative overflow-auto p-4 py-8">
+    <div className="w-full min-h-screen flex flex-col items-center justify-start bg-gradient-to-b from-black via-gray-950 to-black relative overflow-auto p-4 py-4">
       {/* Retro scanlines */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="w-full h-full" style={{
@@ -33,7 +33,7 @@ const AvatarSelection: React.FC = () => {
       </div>
 
       <div className="z-10 max-w-6xl w-full">
-        <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-center mb-8 font-mono">
+        <h1 className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-center mb-6" style={{fontFamily: 'Orbitron, monospace'}}>
           SELECT AVATAR
         </h1>
 
@@ -55,12 +55,12 @@ const AvatarSelection: React.FC = () => {
                 </div>
                 
                 {/* Avatar Name */}
-                <h3 className={`text-xl font-mono font-bold ${selectedAvatarType === avatarType ? 'text-cyan-300' : 'text-cyan-400'}`}>
+                <h3 className={`text-xl font-bold ${selectedAvatarType === avatarType ? 'text-cyan-300' : 'text-cyan-400'}`} style={{fontFamily: 'Orbitron, monospace'}}>
                   {data.name}
                 </h3>
                 
                 {/* Avatar Description */}
-                <p className="text-sm text-gray-300 font-mono">
+                <p className="text-sm text-gray-300" style={{fontFamily: 'Space Mono, monospace'}}>
                   {data.description}
                 </p>
                 
@@ -70,7 +70,7 @@ const AvatarSelection: React.FC = () => {
                     ? 'bg-purple-900/60 border-purple-400' 
                     : 'bg-black/60 border-purple-500'
                 }`}>
-                  <h4 className="text-purple-400 font-mono text-sm font-bold mb-1">
+                  <h4 className="text-purple-400 text-sm font-bold mb-1" style={{fontFamily: 'Space Mono, monospace'}}>
                     SUPERPOWER:
                   </h4>
                   <p className="text-xs text-purple-300 font-mono">

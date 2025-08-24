@@ -25,7 +25,7 @@ const Menu: React.FC = () => {
   };
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-950 via-gray-900 to-purple-950 relative overflow-auto py-8">
+    <div className="w-full min-h-screen flex flex-col items-center justify-start bg-gradient-to-b from-black via-gray-950 to-black relative overflow-auto py-4">
       {/* Retro scanlines effect */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="w-full h-full" style={{
@@ -40,14 +40,14 @@ const Menu: React.FC = () => {
 
       <div className="z-10 text-center space-y-8 p-8">
         {/* Title */}
-        <div className={`mb-12 ${glitchEffect ? 'animate-pulse filter blur-sm' : ''}`}>
-          <h1 className="text-6xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 mb-4 font-mono tracking-wider">
+        <div className={`mb-8 ${glitchEffect ? 'animate-pulse filter blur-sm' : ''}`}>
+          <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 mb-4 tracking-wider" style={{fontFamily: 'Orbitron, monospace'}}>
             GLITCH
           </h1>
-          <h2 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-cyan-400 to-purple-400 font-mono tracking-wider">
+          <h2 className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-cyan-400 to-purple-400 tracking-wider" style={{fontFamily: 'Orbitron, monospace'}}>
             ESCAPES
           </h2>
-          <p className="text-green-400 text-xl font-mono mt-4 animate-pulse">
+          <p className="text-green-400 text-lg mt-4 animate-pulse" style={{fontFamily: 'Space Mono, monospace'}}>
             &gt; RETRO SURVIVAL PLATFORMER_
           </p>
         </div>
@@ -58,8 +58,8 @@ const Menu: React.FC = () => {
                 onClick={() => handleStartGame('tutorial')}>
             <div className="text-center space-y-3">
               <div className="text-4xl">🎓</div>
-              <h3 className="text-xl font-mono text-green-400 font-bold">TUTORIAL MODE</h3>
-              <p className="text-green-300 text-sm font-mono opacity-80">Learn the basics of glitch survival</p>
+              <h3 className="text-lg font-bold text-green-400" style={{fontFamily: 'Space Mono, monospace'}}>TUTORIAL MODE</h3>
+              <p className="text-green-300 text-sm opacity-80" style={{fontFamily: 'Space Mono, monospace'}}>Learn the basics of glitch survival</p>
               <div className="w-full h-1 bg-green-800 rounded">
                 <div className="w-3/4 h-full bg-green-400 rounded animate-pulse"></div>
               </div>
@@ -70,8 +70,8 @@ const Menu: React.FC = () => {
                 onClick={() => handleStartGame('story')}>
             <div className="text-center space-y-3">
               <div className="text-4xl">🌟</div>
-              <h3 className="text-xl font-mono text-purple-400 font-bold">STORY MODE</h3>
-              <p className="text-purple-300 text-sm font-mono opacity-80">Face the corruption across levels</p>
+              <h3 className="text-lg font-bold text-purple-400" style={{fontFamily: 'Space Mono, monospace'}}>STORY MODE</h3>
+              <p className="text-purple-300 text-sm opacity-80" style={{fontFamily: 'Space Mono, monospace'}}>Face the corruption across levels</p>
               <div className="w-full h-1 bg-purple-800 rounded">
                 <div className="w-2/3 h-full bg-purple-400 rounded animate-pulse"></div>
               </div>
@@ -82,8 +82,8 @@ const Menu: React.FC = () => {
                 onClick={() => handleStartGame('endless')}>
             <div className="text-center space-y-3">
               <div className="text-4xl">🔥</div>
-              <h3 className="text-xl font-mono text-red-400 font-bold">ENDLESS MODE</h3>
-              <p className="text-red-300 text-sm font-mono opacity-80">Survive infinite glitch waves</p>
+              <h3 className="text-lg font-bold text-red-400" style={{fontFamily: 'Space Mono, monospace'}}>ENDLESS MODE</h3>
+              <p className="text-red-300 text-sm opacity-80" style={{fontFamily: 'Space Mono, monospace'}}>Survive infinite glitch waves</p>
               <div className="w-full h-1 bg-red-800 rounded">
                 <div className="w-full h-full bg-red-400 rounded animate-pulse"></div>
               </div>
@@ -94,8 +94,8 @@ const Menu: React.FC = () => {
                 onClick={() => handleStartGame('speedrun')}>
             <div className="text-center space-y-3">
               <div className="text-4xl">⚡</div>
-              <h3 className="text-xl font-mono text-yellow-400 font-bold">SPEEDRUN MODE</h3>
-              <p className="text-yellow-300 text-sm font-mono opacity-80">Beat levels as fast as possible</p>
+              <h3 className="text-lg font-bold text-yellow-400" style={{fontFamily: 'Space Mono, monospace'}}>SPEEDRUN MODE</h3>
+              <p className="text-yellow-300 text-sm opacity-80" style={{fontFamily: 'Space Mono, monospace'}}>Beat levels as fast as possible</p>
               <div className="w-full h-1 bg-yellow-800 rounded">
                 <div className="w-1/2 h-full bg-yellow-400 rounded animate-pulse"></div>
               </div>
@@ -104,7 +104,7 @@ const Menu: React.FC = () => {
         </div>
 
         {/* Controls Info */}
-        <div className="text-green-400 font-mono text-sm opacity-70 text-center mt-8">
+        <div className="text-green-400 text-sm opacity-70 text-center mt-6" style={{fontFamily: 'Space Mono, monospace'}}>
           <p>DESKTOP: WASD/ARROWS + SPACE + SHIFT</p>
           <p>MOBILE: TOUCH CONTROLS</p>
         </div>
