@@ -54,8 +54,8 @@ const MusicPlayer: React.FC = () => {
   };
 
   return (
-    <Card className="bg-black/60 border-2 border-cyan-400 p-6 backdrop-blur-sm w-full max-w-md">
-      <h3 className="text-xl font-mono text-cyan-400 mb-4 text-center">
+    <Card className="bg-gradient-to-br from-indigo-900/80 via-black/90 to-purple-900/80 border-2 border-cyan-400 p-6 backdrop-blur-sm w-full max-w-md hover:shadow-2xl hover:shadow-cyan-400/30 transition-all duration-300">
+      <h3 className="text-xl font-mono text-cyan-400 mb-4 text-center animate-pulse">
         🎵 MUSIC SYSTEM
       </h3>
       
@@ -79,10 +79,13 @@ const MusicPlayer: React.FC = () => {
 
         {/* Current track display */}
         {currentTrack && (
-          <div className="bg-black/50 p-3 rounded border border-purple-500">
-            <div className="text-purple-400 font-mono text-xs mb-1">NOW PLAYING:</div>
-            <div className="text-white font-mono text-sm">{currentTrack.title}</div>
-            <div className="text-gray-400 font-mono text-xs">{currentTrack.artist}</div>
+          <div className="bg-gradient-to-r from-purple-900/60 to-blue-900/60 p-3 rounded border border-purple-400 shadow-lg">
+            <div className="text-purple-400 font-mono text-xs mb-1 animate-pulse">NOW PLAYING:</div>
+            <div className="text-white font-mono text-sm font-bold">{currentTrack.title}</div>
+            <div className="text-cyan-300 font-mono text-xs">{currentTrack.artist}</div>
+            <div className="w-full bg-gray-700 rounded-full h-1 mt-2">
+              <div className="bg-cyan-400 h-1 rounded-full animate-pulse" style={{width: '60%'}}></div>
+            </div>
           </div>
         )}
 
@@ -91,15 +94,15 @@ const MusicPlayer: React.FC = () => {
           <div className="flex justify-center space-x-2">
             <Button
               onClick={handleTogglePlay}
-              className="bg-blue-600 hover:bg-blue-500 text-white font-mono px-6"
+              className="bg-gradient-to-br from-blue-700 to-blue-900 hover:from-blue-600 hover:to-blue-800 text-white font-mono px-6 border border-blue-400 shadow-lg hover:shadow-blue-400/50 transform hover:scale-105 transition-all"
             >
-              {isPlaying ? 'PAUSE' : 'PLAY'}
+              {isPlaying ? '⏸ PAUSE' : '▶ PLAY'}
             </Button>
             <Button
               onClick={handleStopMusic}
-              className="bg-red-600 hover:bg-red-500 text-white font-mono px-6"
+              className="bg-gradient-to-br from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 text-white font-mono px-6 border border-red-400 shadow-lg hover:shadow-red-400/50 transform hover:scale-105 transition-all"
             >
-              STOP
+              ⏹ STOP
             </Button>
           </div>
         )}

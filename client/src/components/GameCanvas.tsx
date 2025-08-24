@@ -43,14 +43,16 @@ const GameCanvas: React.FC = () => {
         shadows
         camera={{
           position: [0, 5, 15],
-          fov: 60,
+          fov: 75,
           near: 0.1,
-          far: 1000
+          far: 1000,
+          aspect: window.innerWidth / window.innerHeight
         }}
         gl={{
           antialias: true,
           powerPreference: "high-performance"
         }}
+        style={{ width: '100%', height: '100vh' }}
       >
         <color attach="background" args={["#000011"]} />
         

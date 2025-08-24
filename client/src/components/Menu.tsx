@@ -20,12 +20,12 @@ const Menu: React.FC = () => {
 
   const handleStartGame = (mode: string) => {
     if (mode === 'tutorial' || mode === 'story' || mode === 'endless' || mode === 'speedrun') {
-      setGameState('avatar-selection');
+      setGameState('avatar-selection' as any);
     }
   };
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-purple-900 via-black to-blue-900 relative overflow-hidden">
+    <div className="w-full h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-950 via-gray-900 to-purple-950 relative overflow-hidden">
       {/* Retro scanlines effect */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="w-full h-full" style={{
@@ -53,47 +53,65 @@ const Menu: React.FC = () => {
         </div>
 
         {/* Game Modes */}
-        <Card className="bg-black/60 border-2 border-cyan-400 p-8 backdrop-blur-sm">
-          <div className="space-y-4">
-            <h3 className="text-2xl font-mono text-cyan-400 mb-6">SELECT GAME MODE</h3>
-            
-            <Button
-              onClick={() => handleStartGame('tutorial')}
-              className="w-full bg-green-600 hover:bg-green-500 text-black font-mono text-lg py-6 border-2 border-green-400 transition-all hover:shadow-lg hover:shadow-green-400/50"
-            >
-              &gt; TUTORIAL MODE
-            </Button>
-            
-            <Button
-              onClick={() => handleStartGame('story')}
-              className="w-full bg-purple-600 hover:bg-purple-500 text-white font-mono text-lg py-6 border-2 border-purple-400 transition-all hover:shadow-lg hover:shadow-purple-400/50"
-            >
-              &gt; STORY MODE
-            </Button>
-            
-            <Button
-              onClick={() => handleStartGame('endless')}
-              className="w-full bg-red-600 hover:bg-red-500 text-white font-mono text-lg py-6 border-2 border-red-400 transition-all hover:shadow-lg hover:shadow-red-400/50"
-            >
-              &gt; ENDLESS MODE
-            </Button>
-            
-            <Button
-              onClick={() => handleStartGame('speedrun')}
-              className="w-full bg-yellow-600 hover:bg-yellow-500 text-black font-mono text-lg py-6 border-2 border-yellow-400 transition-all hover:shadow-lg hover:shadow-yellow-400/50"
-            >
-              &gt; SPEEDRUN MODE
-            </Button>
-          </div>
-        </Card>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl w-full">
+          <Card className="group bg-gradient-to-br from-green-900/80 via-black/90 to-green-800/60 border-2 border-green-400 p-6 backdrop-blur-sm hover:shadow-2xl hover:shadow-green-400/30 transition-all duration-300 cursor-pointer transform hover:scale-105"
+                onClick={() => handleStartGame('tutorial')}>
+            <div className="text-center space-y-3">
+              <div className="text-4xl">🎓</div>
+              <h3 className="text-xl font-mono text-green-400 font-bold">TUTORIAL MODE</h3>
+              <p className="text-green-300 text-sm font-mono opacity-80">Learn the basics of glitch survival</p>
+              <div className="w-full h-1 bg-green-800 rounded">
+                <div className="w-3/4 h-full bg-green-400 rounded animate-pulse"></div>
+              </div>
+            </div>
+          </Card>
 
-        {/* Music Player */}
-        <MusicPlayer />
+          <Card className="group bg-gradient-to-br from-purple-900/80 via-black/90 to-purple-800/60 border-2 border-purple-400 p-6 backdrop-blur-sm hover:shadow-2xl hover:shadow-purple-400/30 transition-all duration-300 cursor-pointer transform hover:scale-105"
+                onClick={() => handleStartGame('story')}>
+            <div className="text-center space-y-3">
+              <div className="text-4xl">🌟</div>
+              <h3 className="text-xl font-mono text-purple-400 font-bold">STORY MODE</h3>
+              <p className="text-purple-300 text-sm font-mono opacity-80">Face the corruption across levels</p>
+              <div className="w-full h-1 bg-purple-800 rounded">
+                <div className="w-2/3 h-full bg-purple-400 rounded animate-pulse"></div>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="group bg-gradient-to-br from-red-900/80 via-black/90 to-red-800/60 border-2 border-red-400 p-6 backdrop-blur-sm hover:shadow-2xl hover:shadow-red-400/30 transition-all duration-300 cursor-pointer transform hover:scale-105"
+                onClick={() => handleStartGame('endless')}>
+            <div className="text-center space-y-3">
+              <div className="text-4xl">🔥</div>
+              <h3 className="text-xl font-mono text-red-400 font-bold">ENDLESS MODE</h3>
+              <p className="text-red-300 text-sm font-mono opacity-80">Survive infinite glitch waves</p>
+              <div className="w-full h-1 bg-red-800 rounded">
+                <div className="w-full h-full bg-red-400 rounded animate-pulse"></div>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="group bg-gradient-to-br from-yellow-900/80 via-black/90 to-yellow-800/60 border-2 border-yellow-400 p-6 backdrop-blur-sm hover:shadow-2xl hover:shadow-yellow-400/30 transition-all duration-300 cursor-pointer transform hover:scale-105"
+                onClick={() => handleStartGame('speedrun')}>
+            <div className="text-center space-y-3">
+              <div className="text-4xl">⚡</div>
+              <h3 className="text-xl font-mono text-yellow-400 font-bold">SPEEDRUN MODE</h3>
+              <p className="text-yellow-300 text-sm font-mono opacity-80">Beat levels as fast as possible</p>
+              <div className="w-full h-1 bg-yellow-800 rounded">
+                <div className="w-1/2 h-full bg-yellow-400 rounded animate-pulse"></div>
+              </div>
+            </div>
+          </Card>
+        </div>
 
         {/* Controls Info */}
-        <div className="text-green-400 font-mono text-sm opacity-70">
+        <div className="text-green-400 font-mono text-sm opacity-70 text-center mt-8">
           <p>DESKTOP: WASD/ARROWS + SPACE + SHIFT</p>
           <p>MOBILE: TOUCH CONTROLS</p>
+        </div>
+
+        {/* Music Player */}
+        <div className="flex justify-center mt-8">
+          <MusicPlayer />
         </div>
       </div>
 

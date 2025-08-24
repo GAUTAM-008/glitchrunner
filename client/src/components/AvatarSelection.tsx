@@ -24,7 +24,7 @@ const AvatarSelection: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 via-black to-purple-900 relative overflow-hidden p-4">
+    <div className="w-full h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-950 via-gray-900 to-purple-950 relative overflow-hidden p-4">
       {/* Retro scanlines */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="w-full h-full" style={{
@@ -37,23 +37,25 @@ const AvatarSelection: React.FC = () => {
           SELECT AVATAR
         </h1>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 max-w-7xl">
           {(Object.entries(avatarData) as [AvatarType, typeof avatarData[AvatarType]][]).map(([avatarType, data]) => (
             <Card
               key={avatarType}
-              className={`p-6 cursor-pointer transition-all duration-300 ${
+              className={`group p-6 cursor-pointer transition-all duration-300 transform hover:scale-105 ${
                 selectedAvatarType === avatarType
-                  ? 'bg-cyan-900/60 border-2 border-cyan-400 shadow-lg shadow-cyan-400/50'
-                  : 'bg-black/40 border-2 border-gray-600 hover:border-cyan-600'
+                  ? 'bg-gradient-to-br from-cyan-900/80 via-black/90 to-cyan-800/60 border-2 border-cyan-400 shadow-2xl shadow-cyan-400/50 scale-105'
+                  : 'bg-gradient-to-br from-gray-900/80 via-black/90 to-gray-800/60 border-2 border-gray-600 hover:border-cyan-600 hover:shadow-xl hover:shadow-cyan-400/20'
               } backdrop-blur-sm`}
               onClick={() => handleSelectAvatar(avatarType)}
             >
               <div className="text-center space-y-4">
-                {/* Avatar Icon */}
-                <div className="text-6xl">{data.icon}</div>
+                {/* Avatar Icon with glow */}
+                <div className={`text-6xl ${selectedAvatarType === avatarType ? 'animate-pulse' : ''}`} style={{ filter: selectedAvatarType === avatarType ? 'drop-shadow(0 0 20px currentColor)' : '' }}>
+                  {data.icon}
+                </div>
                 
                 {/* Avatar Name */}
-                <h3 className="text-xl font-mono text-cyan-400 font-bold">
+                <h3 className={`text-xl font-mono font-bold ${selectedAvatarType === avatarType ? 'text-cyan-300' : 'text-cyan-400'}`}>
                   {data.name}
                 </h3>
                 
@@ -63,7 +65,11 @@ const AvatarSelection: React.FC = () => {
                 </p>
                 
                 {/* Superpower */}
-                <div className="bg-black/50 p-3 rounded border border-purple-500">
+                <div className={`p-3 rounded border transition-colors ${
+                  selectedAvatarType === avatarType 
+                    ? 'bg-purple-900/60 border-purple-400' 
+                    : 'bg-black/60 border-purple-500'
+                }`}>
                   <h4 className="text-purple-400 font-mono text-sm font-bold mb-1">
                     SUPERPOWER:
                   </h4>
@@ -75,39 +81,58 @@ const AvatarSelection: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Stats */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-mono">
+                {/* Stats with neon bars */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-xs font-mono">
                     <span className="text-green-400">Speed:</span>
-                    <span className="text-white">{'★'.repeat(data.stats.speed)}</span>
+                    <div className="flex space-x-1">
+                      {Array.from({length: 5}).map((_, i) => (
+                        <div key={i} className={`w-2 h-2 rounded ${i < data.stats.speed ? 'bg-green-400 shadow-sm shadow-green-400' : 'bg-gray-600'}`} />
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex justify-between text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-mono">
                     <span className="text-blue-400">Jump:</span>
-                    <span className="text-white">{'★'.repeat(data.stats.jump)}</span>
+                    <div className="flex space-x-1">
+                      {Array.from({length: 5}).map((_, i) => (
+                        <div key={i} className={`w-2 h-2 rounded ${i < data.stats.jump ? 'bg-blue-400 shadow-sm shadow-blue-400' : 'bg-gray-600'}`} />
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex justify-between text-xs font-mono">
+                  <div className="flex justify-between items-center text-xs font-mono">
                     <span className="text-red-400">Power:</span>
-                    <span className="text-white">{'★'.repeat(data.stats.power)}</span>
+                    <div className="flex space-x-1">
+                      {Array.from({length: 5}).map((_, i) => (
+                        <div key={i} className={`w-2 h-2 rounded ${i < data.stats.power ? 'bg-red-400 shadow-sm shadow-red-400' : 'bg-gray-600'}`} />
+                      ))}
+                    </div>
                   </div>
                 </div>
+
+                {/* Selection indicator */}
+                {selectedAvatarType === avatarType && (
+                  <div className="absolute -top-2 -right-2 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center">
+                    <span className="text-black text-xs font-bold">✓</span>
+                  </div>
+                )}
               </div>
             </Card>
           ))}
         </div>
 
-        <div className="flex justify-center space-x-4">
+        <div className="flex justify-center space-x-6">
           <Button
             onClick={handleBack}
-            className="bg-gray-600 hover:bg-gray-500 text-white font-mono px-8 py-3 border-2 border-gray-400"
+            className="bg-gradient-to-br from-red-700 to-red-900 hover:from-red-600 hover:to-red-800 text-white font-mono px-8 py-3 border-2 border-red-400 transition-all hover:shadow-lg hover:shadow-red-400/50 transform hover:scale-105"
           >
-            &lt; BACK
+            ← BACK TO MENU
           </Button>
           
           <Button
             onClick={handleStartGame}
-            className="bg-green-600 hover:bg-green-500 text-black font-mono px-8 py-3 border-2 border-green-400 transition-all hover:shadow-lg hover:shadow-green-400/50"
+            className="bg-gradient-to-br from-green-700 to-green-900 hover:from-green-600 hover:to-green-800 text-white font-mono px-8 py-3 border-2 border-green-400 transition-all hover:shadow-xl hover:shadow-green-400/50 transform hover:scale-105 animate-pulse"
           >
-            START GAME &gt;
+            START GAME →
           </Button>
         </div>
       </div>

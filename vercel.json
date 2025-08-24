@@ -1,8 +1,8 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist/public",
+  "buildCommand": "cd client && npm run build",
+  "outputDirectory": "client/dist",
   "devCommand": "npm run dev",
-  "installCommand": "npm install",
+  "installCommand": "npm install && cd client && npm install",
   "framework": null,
   "rewrites": [
     {

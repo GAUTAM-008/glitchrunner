@@ -27,18 +27,18 @@ const GameUI: React.FC = () => {
       <div className="absolute top-4 left-4 right-4 flex justify-between items-start pointer-events-auto">
         {/* Left side - Avatar info */}
         {avatar && (
-          <Card className="bg-black/80 border-2 border-cyan-400 p-4 backdrop-blur-sm">
+          <Card className="bg-gradient-to-br from-cyan-900/80 via-black/90 to-cyan-800/60 border-2 border-cyan-400 p-4 backdrop-blur-sm shadow-xl shadow-cyan-400/20">
             <div className="flex items-center space-x-3">
-              <div className="text-2xl">{avatar.icon}</div>
+              <div className="text-2xl animate-pulse" style={{ filter: 'drop-shadow(0 0 10px currentColor)' }}>{avatar.icon}</div>
               <div>
-                <h3 className="text-cyan-400 font-mono text-sm font-bold">
+                <h3 className="text-cyan-300 font-mono text-sm font-bold">
                   {avatar.name}
                 </h3>
                 <div className="flex items-center space-x-2">
                   <span className="text-xs text-purple-400 font-mono">PWR:</span>
-                  <div className="w-16 h-2 bg-gray-700 rounded">
+                  <div className="w-16 h-2 bg-gray-700 rounded border border-purple-500">
                     <div
-                      className="h-full bg-purple-400 rounded transition-all duration-300"
+                      className="h-full bg-gradient-to-r from-purple-400 to-purple-300 rounded transition-all duration-300 shadow-sm shadow-purple-400"
                       style={{
                         width: `${Math.max(0, 100 - (superpowerCooldown / avatar.cooldown) * 100)}%`
                       }}
@@ -51,16 +51,16 @@ const GameUI: React.FC = () => {
         )}
 
         {/* Right side - Game stats */}
-        <Card className="bg-black/80 border-2 border-green-400 p-4 backdrop-blur-sm">
+        <Card className="bg-gradient-to-br from-green-900/80 via-black/90 to-green-800/60 border-2 border-green-400 p-4 backdrop-blur-sm shadow-xl shadow-green-400/20">
           <div className="space-y-1 text-right">
-            <div className="text-green-400 font-mono text-sm">
-              SCORE: <span className="text-white">{score.toString().padStart(6, '0')}</span>
+            <div className="text-green-400 font-mono text-sm font-bold">
+              SCORE: <span className="text-cyan-300 animate-pulse">{score.toString().padStart(6, '0')}</span>
             </div>
-            <div className="text-red-400 font-mono text-sm">
-              LIVES: <span className="text-white">{'♥'.repeat(lives)}</span>
+            <div className="text-red-400 font-mono text-sm font-bold">
+              LIVES: <span className="text-red-300" style={{ filter: 'drop-shadow(0 0 5px currentColor)' }}>{'♥'.repeat(lives)}</span>
             </div>
-            <div className="text-yellow-400 font-mono text-sm">
-              TIME: <span className="text-white">{formatTime(timeElapsed)}</span>
+            <div className="text-yellow-400 font-mono text-sm font-bold">
+              TIME: <span className="text-yellow-300">{formatTime(timeElapsed)}</span>
             </div>
           </div>
         </Card>
