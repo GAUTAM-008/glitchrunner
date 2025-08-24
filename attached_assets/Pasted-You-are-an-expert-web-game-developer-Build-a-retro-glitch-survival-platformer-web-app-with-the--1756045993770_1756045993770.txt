@@ -1,0 +1,88 @@
+You are an expert web game developer. Build a **retro glitch survival platformer** web app with the following requirements:  
+
+---
+
+📜 Game Overview  
+- Title: **Glitch Escapes**  
+- Genre: **Retro Platformer with Dynamic Glitches**  
+- Goal: Reach the **exit portal** before the world collapses from corruption.  
+
+---
+
+🎭 Avatars (Object-Oriented Design)  
+Implement an **avatar selection screen** with OOP so new avatars can be easily added.  
+Each avatar has a **unique superpower** with cooldown.  
+
+- **Bit Blazer 🔥** – Dash Burst (fast offense).  
+- **Glitch Witch 🌀** – Stabilize flickering platform briefly.  
+- **Byte Brawler 🥊** – Ground punch → fix enemy OR create safe block.  
+- **Neon Ninja 🗡️** – Clone distracts enemies.  
+- **Bug Hunter 🐞** – Debug Shot freezes glitches.  
+- **Retrobot 3000 🤖** – Immune to gravity flips (5s).  
+- **Pixel Phantom 👻** – Phase shift through enemies/hazards.  
+
+---
+
+⚡ Core Mechanics  
+- **Movement**: Run, jump, double jump, dash.  
+- **Glitches**:  
+  - Flickering platforms (vanish/return).  
+  - Screen tearing (split + CRT static).  
+  - Reversed controls.  
+  - Gravity flips.  
+  - Enemy duplication.  
+- **Cheat Code**: Konami Code unlocks secret buffs.  
+
+---
+
+🎨 Visual Style  
+- Strictly **retro 8-bit/16-bit pixel art**.  
+- Enhanced with **retro particle trails, glow effects, CRT overlays, VHS static** when glitches occur.  
+- UI styled like **arcade MS-DOS menus**.  
+
+---
+
+🎶 Music Integration  
+- **Music Input**: Retro-styled menu where players can **paste Spotify/other platform links**.  
+- Show **song metadata (title, artist, cover art)**.  
+- Allow browsing/discovery of tracks (search + suggested).  
+- Music keeps playing during gameplay.  
+
+---
+
+🕹️ Controls (Responsive)  
+- **Desktop**:  
+  - Arrow keys / WASD → move.  
+  - Space → jump.  
+  - Shift/Ctrl → dash/power.  
+- **Mobile**:  
+  - On-screen joystick for movement.  
+  - Tap buttons for jump/dash/power.  
+- Responsive design to adapt UI for both platforms.  
+
+---
+
+🏆 Game Modes  
+1. **Tutorial Mode**:  
+   - Very short, teaches running, jumping, ability use, and one basic glitch (flickering platform).  
+   - Ends quickly with portal exit.  
+2. **Story Mode**:  
+   - Levels with **increasing glitch intensity**.  
+   - Ends with boss fight against **“The Game Bug”**.  
+3. **Endless Mode**:  
+   - Survive glitches infinitely, score = time survived.  
+4. **Speedrun Mode**:  
+   - Beat levels as fast as possible.  
+
+---
+
+🧩 Tech Requirements  
+- **Object-Oriented**: Avatars, glitches, enemies as separate classes. Easy to extend.  
+- **Level Design**: At least one tutorial level implemented.  
+- **Responsive UI**: Works smoothly on **mobile + desktop**.  
+- **Retro Effects**: Glow, scanlines, pixel-style CRT distortion.  
+- **Performance**: Optimized for browsers.  
+
+---
+
+👉 Build this as a **web game with Bolt.new** using **JavaScript + Canvas/WebGL** (or Phaser if available). Ensure modular design so I can extend levels, avatars, and glitch types later.
