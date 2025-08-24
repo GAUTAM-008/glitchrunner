@@ -14,7 +14,7 @@ const MobileControls: React.FC = () => {
   };
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-20">
+    <div className="absolute inset-0 pointer-events-none z-20 mobile-controls">
       {/* Left side controls */}
       <div className="absolute bottom-8 left-8 pointer-events-auto">
         <div className="flex space-x-4">

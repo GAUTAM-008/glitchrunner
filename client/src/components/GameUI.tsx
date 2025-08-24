@@ -22,7 +22,7 @@ const GameUI: React.FC = () => {
   };
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-10">
+    <div className="absolute inset-0 pointer-events-none z-10 game-ui">
       {/* Top HUD */}
       <div className="absolute top-4 left-4 right-4 flex justify-between items-start pointer-events-auto">
         {/* Left side - Avatar info */}

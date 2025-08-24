@@ -12,15 +12,15 @@ const Game: React.FC = () => {
   const isMobile = useIsMobile();
 
   return (
-    <div className="w-full h-full relative">
+    <div className="w-full min-h-screen relative">
       {gameState === 'menu' && <Menu />}
       {gameState === 'avatar-selection' && <AvatarSelection />}
       {(gameState === 'tutorial' || gameState === 'story' || gameState === 'endless' || gameState === 'speedrun') && (
-        <>
+        <div className="w-full h-screen relative overflow-hidden">
           <GameCanvas />
           <GameUI />
           {isMobile && <MobileControls />}
-        </>
+        </div>
       )}
     </div>
   );

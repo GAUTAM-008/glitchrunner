@@ -25,7 +25,7 @@ const Menu: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-950 via-gray-900 to-purple-950 relative overflow-hidden">
+    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-indigo-950 via-gray-900 to-purple-950 relative overflow-auto py-8">
       {/* Retro scanlines effect */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="w-full h-full" style={{

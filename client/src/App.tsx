@@ -6,20 +6,25 @@ import './index.css';
 
 function App() {
   useEffect(() => {
-    // Prevent default touch behaviors on mobile
-    const preventDefault = (e: Event) => e.preventDefault();
-    document.addEventListener('touchmove', preventDefault, { passive: false });
-    document.addEventListener('touchstart', preventDefault, { passive: false });
+    // Prevent default touch behaviors on mobile only for game canvas area
+    const preventGameTouch = (e: TouchEvent) => {
+      const target = e.target as HTMLElement;
+      // Only prevent default if touching the game canvas or UI elements
+      if (target.closest('canvas') || target.closest('.game-ui') || target.closest('.mobile-controls')) {
+        e.preventDefault();
+      }
+    };
+    
+    document.addEventListener('touchmove', preventGameTouch, { passive: false });
     
     return () => {
-      document.removeEventListener('touchmove', preventDefault);
-      document.removeEventListener('touchstart', preventDefault);
+      document.removeEventListener('touchmove', preventGameTouch);
     };
   }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="w-full h-full overflow-hidden bg-black">
+      <div className="w-full min-h-screen bg-black">
         <Game />
       </div>
     </QueryClientProvider>
